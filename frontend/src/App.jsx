@@ -20,6 +20,7 @@ import SupervisedStoreDetailPage from '@/pages/account/SupervisedStoreDetailPage
 import ProfilePage from '@/pages/account/ProfilePage';
 import AccountSettingsPage from '@/pages/account/AccountSettingsPage';
 
+import AccueilPage from '@/pages/dashboard/AccueilPage';
 import DashboardPage from '@/pages/dashboard/DashboardPage';
 import PosPage from '@/pages/pos/PosPage';
 import CashDrawerHistoryPage from '@/pages/cashDrawers/CashDrawerHistoryPage';
@@ -103,6 +104,7 @@ export default function App() {
             "Ma Boutique" en cliquant sur "Ouvrir" ou juste après création. */}
         <Route element={<RequireStoreRoute />}>
           <Route element={<DashboardLayout />}>
+            <Route path="/accueil" element={<AccueilPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/pos" element={<PosPage />} />
             <Route path="/cash-drawers" element={<CashDrawerHistoryPage />} />

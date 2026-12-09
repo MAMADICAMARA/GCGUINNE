@@ -1,5 +1,6 @@
 import {
   Boxes,
+  Home,
   LayoutDashboard,
   MessageCircleQuestion,
   NotebookText,
@@ -27,6 +28,7 @@ import {
 // Pas de rôle MANAGER (décidé en conversation, contexte guinéen) — deux
 // rôles seulement dans une boutique : OWNER et SELLER.
 export const NAV_ITEMS = [
+  { key: 'accueil', label: 'Accueil', path: '/accueil', icon: Home, roles: ['OWNER', 'SELLER'] },
   { key: 'dashboard', label: 'Tableau de bord', path: '/dashboard', icon: LayoutDashboard, roles: ['OWNER', 'SELLER'] },
   { key: 'pos', label: 'Caisse / Vente', path: '/pos', icon: ShoppingCart, roles: ['OWNER', 'SELLER'] },
   // Owner ET Vendeur (§30_fond_de_caisse.sql, décidé en conversation) —

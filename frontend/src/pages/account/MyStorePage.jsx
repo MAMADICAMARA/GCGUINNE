@@ -137,7 +137,7 @@ export default function MyStorePage() {
       // La nouvelle boutique devient immédiatement active — pas d'étape
       // de sélection superflue pour une boutique qu'on vient de créer.
       applyStoreSwitch(data);
-      navigate('/dashboard');
+      navigate('/accueil');
     } catch (err) {
       setError(
         err.response?.data?.error?.message || 'Création impossible. Vérifiez les informations saisies.'
@@ -152,7 +152,7 @@ export default function MyStorePage() {
     try {
       const { data } = await apiClient.post('/auth/switch-store', { storeId: store.id });
       applyStoreSwitch(data);
-      navigate('/dashboard');
+      navigate('/accueil');
     } catch (err) {
       if (err.response?.data?.error?.code === 'STORE_SUSPENDED') {
         setSuspendedStoreName(store.name);

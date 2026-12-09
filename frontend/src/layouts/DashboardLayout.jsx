@@ -47,16 +47,16 @@ export default function DashboardLayout() {
       {/* Fond semi-transparent visible uniquement sur mobile, quand le menu est ouvert */}
       {isMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/40 z-30 md:hidden"
+          className="fixed inset-0 bg-slate-950/45 backdrop-blur-sm z-30 md:hidden"
           onClick={() => setIsMenuOpen(false)}
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-60 h-screen shrink-0 bg-brand-700 text-white flex flex-col
+        className={`fixed inset-y-0 right-0 z-40 w-60 h-screen shrink-0 bg-brand-700 text-white flex flex-col border-l border-white/10 shadow-2xl md:border-l-0
           transform transition-transform duration-200 ease-in-out
-          md:sticky md:top-0 md:self-start md:translate-x-0
-          ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+          md:sticky md:left-0 md:right-auto md:top-0 md:self-start md:translate-x-0 md:shadow-none
+          ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="px-5 py-5 border-b border-white/10 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -90,6 +90,7 @@ export default function DashboardLayout() {
           <button
             onClick={() => setIsMenuOpen(false)}
             className="md:hidden shrink-0 text-brand-100 hover:text-white"
+            aria-label="Fermer le menu"
           >
             <X size={20} />
           </button>
@@ -104,7 +105,7 @@ export default function DashboardLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-white text-brand-700'
+                    ? 'bg-white text-brand-700 shadow-sm'
                     : 'text-brand-100 hover:bg-white/10'
                 }`
               }
@@ -136,16 +137,17 @@ export default function DashboardLayout() {
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* Barre supérieure mobile avec bouton hamburger */}
-        <header className="md:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-slate-200">
-          <button
-            onClick={() => setIsMenuOpen(true)}
-            className="text-slate-700"
-          >
-            <Menu size={24} />
-          </button>
+        <header className="md:hidden flex items-center justify-between gap-3 px-4 py-3 bg-white border-b border-slate-200">
           <p className="font-semibold text-slate-800 truncate">
             {activeStore?.name || '—'}
           </p>
+          <button
+            onClick={() => setIsMenuOpen(true)}
+            className="shrink-0 text-slate-700"
+            aria-label="Ouvrir le menu"
+          >
+            <Menu size={24} />
+          </button>
         </header>
 
         <main className="flex-1 p-4 md:p-6 overflow-y-auto">

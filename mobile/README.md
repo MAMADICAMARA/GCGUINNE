@@ -45,16 +45,14 @@ flutter run
 
 ## Configuration de l'URL de l'API
 
-Par défaut, l'app pointe vers `http://10.0.2.2:4000/api/v1` (adresse
-spéciale qui, depuis un **émulateur Android**, renvoie vers le `localhost`
-de la machine hôte — donc vers ton backend Node qui tourne avec
-`npm run dev`).
+En mode debug, l'app utilise automatiquement le backend local sur le port
+`4000`. En mode release, elle conserve le backend de production.
 
 | Environnement de test | Configuration nécessaire |
 |---|---|
-| Émulateur Android | Rien à faire, la valeur par défaut fonctionne |
-| Simulateur iOS | `flutter run --dart-define=API_BASE_URL=http://localhost:4000/api/v1` |
-| Téléphone physique (même Wi-Fi) | `flutter run --dart-define=API_BASE_URL=http://TON_IP_LOCALE:4000/api/v1` (ex: `192.168.1.10`) — et vérifie que le CORS/pare-feu de ta machine autorise cette connexion |
+| Chrome, Edge, Windows ou simulateur iOS | Rien à faire : `http://localhost:4000/api/v1` |
+| Émulateur Android | Rien à faire : `http://10.0.2.2:4000/api/v1` pointe vers la machine hôte |
+| Téléphone physique (même Wi-Fi) | `flutter run --dart-define=API_BASE_URL=http://TON_IP_LOCALE:4000/api/v1` (ex. `192.168.1.10`) — vérifie aussi que le pare-feu autorise la connexion |
 
 ## Structure du projet
 

@@ -22,7 +22,8 @@ class StoreNavItem {
 /// navigation, jamais la barrière de sécurité réelle — chaque route de
 /// l'API revérifie indépendamment le rôle côté serveur.
 const List<StoreNavItem> kStoreNavItems = [
-  StoreNavItem('/workspace', Icons.dashboard_outlined, 'Tableau de bord',
+  StoreNavItem('/workspace', Icons.home_outlined, 'Accueil', ['OWNER', 'SELLER']),
+  StoreNavItem('/workspace/dashboard', Icons.dashboard_outlined, 'Tableau de bord',
       ['OWNER', 'SELLER']),
   StoreNavItem('/workspace/pos', Icons.point_of_sale_outlined, 'Vente/Caisse',
       ['OWNER', 'SELLER']),

@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:local_auth/local_auth.dart';
 
 /// Déclenche le verrou NATIF du téléphone (§ décidé en conversation,
@@ -10,11 +11,14 @@ class QuickUnlockService {
 
   static final _auth = LocalAuthentication();
 
+  bool get _isAvailable => !kIsWeb;
+
   /// true si l'appareil a un verrou utilisable — biométrie enrôlée OU un
   /// verrou d'appareil (code/schéma/mot de passe) configuré. Sans ça,
   /// inutile de proposer le déverrouillage rapide : il n'y a rien à
   /// vérifier.
   Future<bool> isDeviceSupported() async {
+    if (!_isAvailable) return false;
     try {
       return await _auth.isDeviceSupported();
     } on PlatformException {
@@ -28,6 +32,7 @@ class QuickUnlockService {
   /// stickyAuth: true — l'invite reste active si l'app repasse brièvement
   /// en arrière-plan pendant l'affichage du verrou système lui-même.
   Future<bool> authenticate(String reason) async {
+    if (!_isAvailable) return false;
     try {
       return await _auth.authenticate(
         localizedReason: reason,

@@ -13,6 +13,7 @@ import '../features/auth/presentation/forgot_password_page.dart';
 import '../features/auth/presentation/login_page.dart';
 import '../features/auth/presentation/register_page.dart';
 import '../features/auth/presentation/verify_email_page.dart';
+import '../features/store_workspace/presentation/accueil_page.dart';
 import '../features/store_workspace/presentation/cash_drawer_history_page.dart';
 import '../features/store_workspace/presentation/contact_page.dart';
 import '../features/store_workspace/presentation/customers_page.dart';
@@ -149,7 +150,8 @@ GoRouter buildAppRouter(
         builder: (context, state, child) =>
             StoreShell(location: state.matchedLocation, child: child),
         routes: [
-          GoRoute(path: '/workspace', builder: (context, state) => const DashboardPage()),
+          GoRoute(path: '/workspace', builder: (context, state) => const AccueilPage()),
+          GoRoute(path: '/workspace/dashboard', builder: (context, state) => const DashboardPage()),
           GoRoute(path: '/workspace/pos', builder: (context, state) => const PosPage()),
           GoRoute(path: '/workspace/cash-drawers', builder: (context, state) => const CashDrawerHistoryPage()),
           GoRoute(path: '/workspace/products', builder: (context, state) => const ProductsPage()),

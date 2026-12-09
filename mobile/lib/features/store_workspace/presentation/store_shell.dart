@@ -146,30 +146,75 @@ class _StoreShellState extends State<StoreShell> {
     return Scaffold(
       appBar: AppBar(
         title: Text(currentItem?.label ?? activeStore?.name ?? ''),
+        automaticallyImplyLeading: true,
+        actions: [
+          Builder(
+            builder: (context) => IconButton(
+              tooltip: 'Ouvrir le menu',
+              icon: const Icon(Icons.menu),
+              onPressed: () => Scaffold.of(context).openEndDrawer(),
+            ),
+          ),
+        ],
       ),
-      drawer: Drawer(
+      endDrawer: Drawer(
         child: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.fromLTRB(20, 24, 12, 20),
+                color: Theme.of(context).colorScheme.primary,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.storefront_outlined,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          size: 26,
+                        ),
+                        const Spacer(),
+                        IconButton(
+                          icon: Icon(
+                            Icons.close,
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
+                          tooltip: 'Fermer',
+                          onPressed: () => Navigator.of(context).pop(),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
                     Text(
                       'Boutique active',
-                      style:
-                          TextStyle(color: Colors.grey.shade500, fontSize: 12),
+                      style: TextStyle(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onPrimary
+                            .withValues(alpha: 0.75),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     Text(
                       activeStore?.name ?? '—',
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w700, fontSize: 16),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 18,
+                      ),
                     ),
                     if (authState.stores.length > 1)
                       TextButton(
-                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                        style: TextButton.styleFrom(
+                          foregroundColor:
+                              Theme.of(context).colorScheme.onPrimary,
+                          padding: const EdgeInsets.only(top: 8),
+                        ),
                         onPressed: () {
                           Navigator.of(context).pop();
                           context.go('/account/store');
@@ -189,6 +234,15 @@ class _StoreShellState extends State<StoreShell> {
                         leading: Icon(item.icon),
                         title: Text(item.label),
                         selected: item.path == widget.location,
+                        selectedColor:
+                            Theme.of(context).colorScheme.onSecondaryContainer,
+                        selectedTileColor:
+                            Theme.of(context).colorScheme.secondaryContainer,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        contentPadding:
+                            const EdgeInsets.symmetric(horizontal: 16),
                         onTap: () {
                           Navigator.of(context).pop();
                           context.go(item.path);
